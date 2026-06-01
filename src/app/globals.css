@@ -1,0 +1,272 @@
+@import "tailwindcss";
+
+:root {
+  --bg-white: #ffffff;
+  --bunny-cream: #fff8f0;
+  --bunny-pink: #ffd4d4;
+  --bunny-pink-mid: #ffb3c1;
+  --bunny-pink-deep: #ff8aa6;
+  --bunny-gray: #c8c8c8;
+  --bunny-gray-deep: #8a8a8a;
+  --bunny-text: #4a4a4a;
+  --bunny-accent: #ff6b8a;
+  --bunny-shadow: 0 6px 0 rgba(0, 0, 0, 0.06), 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+body {
+  background: var(--bg-white);
+  color: var(--bunny-text);
+  font-family: "Comic Sans MS", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+
+/* 배경 (하얀 바탕 + 부드러운 토끼발자국 느낌의 점들) */
+.bunny-bg {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(255, 212, 212, 0.35) 0, transparent 3%),
+    radial-gradient(circle at 18% 22%, rgba(255, 212, 212, 0.35) 0, transparent 2%),
+    radial-gradient(circle at 88% 78%, rgba(255, 212, 212, 0.35) 0, transparent 3%),
+    radial-gradient(circle at 82% 82%, rgba(255, 212, 212, 0.35) 0, transparent 2%),
+    radial-gradient(circle at 70% 12%, rgba(255, 212, 212, 0.3) 0, transparent 3%),
+    radial-gradient(circle at 25% 75%, rgba(255, 212, 212, 0.3) 0, transparent 3%);
+}
+
+/* 제목 */
+.bunny-title {
+  color: var(--bunny-accent);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-shadow:
+    2px 2px 0 #fff,
+    4px 4px 0 var(--bunny-pink);
+}
+
+/* 섹션 카드 */
+.bunny-card {
+  background: #ffffff;
+  border: 3px solid var(--bunny-pink);
+  box-shadow: var(--bunny-shadow);
+}
+
+.bunny-section-title {
+  color: var(--bunny-accent);
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
+}
+
+/* 일반 버튼 (선택 가능한 칩) */
+.bunny-btn {
+  background: linear-gradient(180deg, #fff, #fff8f0);
+  border: 2px solid var(--bunny-pink-mid);
+  color: var(--bunny-text);
+  font-weight: 700;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  box-shadow: 0 3px 0 var(--bunny-pink-mid);
+}
+
+.bunny-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 var(--bunny-pink-deep);
+  background: linear-gradient(180deg, #fff, #ffe9ee);
+}
+
+.bunny-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--bunny-pink-mid);
+}
+
+.bunny-btn-active {
+  background: linear-gradient(180deg, var(--bunny-pink-deep), var(--bunny-accent)) !important;
+  color: #fff !important;
+  border-color: var(--bunny-accent) !important;
+  box-shadow: 0 3px 0 #d94d70 !important;
+}
+
+/* 메인 CTA 버튼 */
+.bunny-btn-main {
+  background: linear-gradient(180deg, #ffb3c1, #ff8aa6 60%, #ff6b8a);
+  color: #fff;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 0 #d94d70, 0 12px 24px rgba(217, 77, 112, 0.3);
+  letter-spacing: 0.02em;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bunny-btn-main:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 #d94d70, 0 16px 30px rgba(217, 77, 112, 0.4);
+}
+
+.bunny-btn-main:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 #d94d70;
+}
+
+.bunny-btn-main:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+}
+
+/* 업로드 영역 */
+.upload-zone {
+  border: 3px dashed var(--bunny-pink-mid);
+  background: #fffafc;
+  transition: all 0.2s ease;
+  border-radius: 1.5rem;
+}
+
+.upload-zone:hover { background: #fff0f4; }
+
+.upload-zone.drag-over {
+  border-color: var(--bunny-accent);
+  background: #ffe9ee;
+  transform: scale(1.01);
+}
+
+/* 결과 카드 */
+.result-card {
+  background: #fff;
+  border: 3px solid var(--bunny-pink);
+  box-shadow: var(--bunny-shadow);
+}
+
+.result-inner {
+  background: #fffafc;
+  border: 2px solid var(--bunny-pink);
+}
+
+/* 토끼 얼굴 (CSS로 그린 마스코트) */
+.bunny-face {
+  position: relative;
+  width: 130px;
+  height: 120px;
+  margin-top: 55px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f5f5 100%);
+  border-radius: 50% 50% 45% 45% / 50% 50% 50% 50%;
+  border: 3px solid var(--bunny-gray);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.08), 0 14px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* 길쭉한 토끼 귀 */
+.bunny-ear {
+  position: absolute;
+  top: -55px;
+  width: 24px;
+  height: 60px;
+  background: #ffffff;
+  border: 3px solid var(--bunny-gray);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.bunny-ear.left {
+  left: 22px;
+  transform: rotate(-12deg);
+}
+
+.bunny-ear.right {
+  right: 22px;
+  transform: rotate(12deg);
+}
+
+.bunny-ear-inner {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 42px;
+  background: var(--bunny-pink);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+}
+
+.bunny-cheek {
+  position: absolute;
+  top: 65px;
+  width: 18px;
+  height: 12px;
+  background: var(--bunny-pink-mid);
+  border-radius: 50%;
+  opacity: 0.85;
+}
+
+.bunny-cheek.left  { left: 14px; }
+.bunny-cheek.right { right: 14px; }
+
+.bunny-eye {
+  position: absolute;
+  top: 45px;
+  width: 12px;
+  height: 14px;
+  background: #2a2a2a;
+  border-radius: 50%;
+}
+
+.bunny-eye.left  { left: 36px; }
+.bunny-eye.right { right: 36px; }
+
+.bunny-eye::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  width: 4px;
+  height: 4px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+/* 토끼 코 */
+.bunny-nose {
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 8px;
+  background: var(--bunny-accent);
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+}
+
+/* 토끼 입 */
+.bunny-mouth {
+  position: absolute;
+  top: 78px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 8px;
+  border-bottom: 2px solid #4a4a4a;
+  border-radius: 0 0 50% 50%;
+}
+
+/* 앞니 2개 */
+.bunny-tooth {
+  position: absolute;
+  top: 86px;
+  width: 5px;
+  height: 9px;
+  background: #ffffff;
+  border: 1.5px solid var(--bunny-gray);
+  border-radius: 0 0 3px 3px;
+}
+
+.bunny-tooth.left  { left: calc(50% - 6px); }
+.bunny-tooth.right { right: calc(50% - 6px); }
+
+/* 로딩 애니메이션 (토끼 깡총) */
+@keyframes bunny-hop {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+.loading-hop { animation: bunny-hop 0.7s ease-in-out infinite; }
+
+/* 스크롤바 */
+::-webkit-scrollbar       { width: 10px; }
+::-webkit-scrollbar-track { background: #fff8f0; }
+::-webkit-scrollbar-thumb { background: var(--bunny-pink-mid); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--bunny-accent); }
